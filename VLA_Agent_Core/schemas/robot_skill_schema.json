@@ -1,0 +1,42 @@
+{
+    "type": "function",
+    "function": {
+      "name": "execute_robot_tactical_sequence",
+      "description": "Executes a tactical action sequence on the VLA robot dog. Order the steps according to the natural-language instruction context.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sequence_name": {
+            "type": "string",
+            "description": "Short English label for this sequence, e.g. 'greet_and_play'"
+          },
+          "actions": {
+            "type": "array",
+            "description": "Ordered queue of low-level actions to run in sequence.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "action_id": {
+                  "type": "integer",
+                  "enum": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+                  "description": "Skill ID. Mode 1 (continuous motion, set duration to 0): 0:forward, 2:back, 3:strafe left, 4:strafe right, 5:turn left, 6:turn right. Mode 2 (blocking, use duration 2-5s): 7:sit, 8:stand up, 9:stretch, 10:roll over, 11:pose, 12:greeting. Mode 0 (emergency stop, duration 0): 1:full stop / idle."
+                },
+                "duration": {
+                  "type": "number",
+                  "description": "Duration in seconds. Mode 1 and Mode 0: always 0. Mode 2: use a plausible integer in [2, 5] from physical common sense."
+                }
+              },
+              "required": [
+                "action_id",
+                "duration"
+              ]
+            }
+          }
+        },
+        "required": [
+          "sequence_name",
+          "actions"
+        ]
+      }
+    }
+  }
